@@ -61,4 +61,10 @@ public static class Strings
     public static string NoSearchResults => IsJapanese ? "一致する画面が見つかりませんでした" : "No matching screens found";
     public static string SearchPanelTitle => IsJapanese ? "検索結果" : "Search Results";
     public static string CloseSearchPanelTooltip => IsJapanese ? "検索結果を閉じる (Esc)" : "Close search results (Esc)";
+    public static string FitToWindowButton => IsJapanese ? "適合" : "Fit";
+    public static string MonitorSwitchLabel => IsJapanese ? "モニタ切替" : "Monitors";
+    public static string OptimizationRunningMessage => IsJapanese ? "最適化を実行中..." : "Optimizing captures...";
+    public static string RefreshButtonText => IsJapanese ? "更新" : "Refresh";
+    public static string OptimizeButtonText => IsJapanese ? "重複間引き" : "Clean Up";
+    public static string StorageLabel => IsJapanese ? "保存容量" : "Storage";
 }

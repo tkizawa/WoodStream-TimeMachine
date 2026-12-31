@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- MainWindow ライトテーマ配色 -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="AppForegroundBrush" Color="#0F172A"/>
+    <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ChromeBorderBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="#E6FFFFFF"/>
+    <SolidColorBrush x:Key="DrawerBackgroundBrush" Color="#F5FFFFFF"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#1E293B"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#475569"/>
+    <SolidColorBrush x:Key="TextSubtleBrush" Color="#64748B"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#0284C7"/>
+    <SolidColorBrush x:Key="AccentStrongBrush" Color="#0369A1"/>
+    <SolidColorBrush x:Key="AccentSelectedBackgroundBrush" Color="#E0F2FE"/>
+    <SolidColorBrush x:Key="ProgressTrackBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="SliderTrackBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="PausedBadgeBackgroundBrush" Color="#26F59E0B"/>
+    <SolidColorBrush x:Key="PausedBadgeBorderBrush" Color="#99D97706"/>
+    <SolidColorBrush x:Key="PausedBadgeIconBrush" Color="#D97706"/>
+    <SolidColorBrush x:Key="PausedBadgeTextBrush" Color="#92400E"/>
+
+    <!-- SetupWindow ライトテーマ配色 -->
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="DialogForegroundBrush" Color="#0F172A"/>
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="InputForegroundBrush" Color="#0F172A"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="InputBorderHoverBrush" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="DialogLabelBrush" Color="#1E293B"/>
+    <SolidColorBrush x:Key="DialogMutedTextBrush" Color="#475569"/>
+    <SolidColorBrush x:Key="DialogSubtleTextBrush" Color="#64748B"/>
+    <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="SecondaryButtonForegroundBrush" Color="#0F172A"/>
+    <SolidColorBrush x:Key="CancelButtonBackgroundBrush" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="CancelButtonForegroundBrush" Color="#334155"/>
+</ResourceDictionary>

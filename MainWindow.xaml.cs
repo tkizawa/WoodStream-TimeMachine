@@ -92,8 +92,8 @@ public partial class MainWindow : Window
     {
         Title = Strings.ViewerTitle;
         HeaderTitleTextBlock.Text = Strings.AppTitle;
-        RefreshButtonText.Text = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja" ? "更新" : "Refresh";
-        OptimizeButtonText.Text = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja" ? "重複間引き" : "Clean Up";
+        RefreshButtonText.Text = Strings.RefreshButtonText;
+        OptimizeButtonText.Text = Strings.OptimizeButtonText;
         EmptyStateTextBlock.Text = Strings.NoCapturesFound;
         CapturePausedText.Text = Strings.CapturePausedBadge;
         PlayPauseButton.ToolTip = Strings.PlayButtonTooltip;
@@ -101,6 +101,8 @@ public partial class MainWindow : Window
         NextFrameButton.ToolTip = Strings.NextButtonTooltip;
         RefreshButton.ToolTip = Strings.RefreshButtonTooltip;
         OptimizeButton.ToolTip = Strings.RunDeduplicationButton;
+        FitToWindowButton.Content = Strings.FitToWindowButton;
+        MonitorSwitchTextBlock.Text = Strings.MonitorSwitchLabel;
 
         // 検索UIの多言語テキスト
         SearchPlaceholderTextBlock.Text = Strings.SearchPlaceholder;
@@ -117,11 +119,10 @@ public partial class MainWindow : Window
     private void UpdateStorageUsageDisplay()
     {
         string folder = _settingsManager.Current.StorageFolderPath;
-        bool isJapanese = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja";
 
         if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
         {
-            StorageUsageTextBlock.Text = isJapanese ? "保存容量: --" : "Storage: --";
+            StorageUsageTextBlock.Text = $"{Strings.StorageLabel}: --";
             StorageUsageBar.Value = 0;
             StorageUsageBar.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(56, 189, 248));
             return;
@@ -145,8 +146,7 @@ public partial class MainWindow : Window
         StorageUsageBar.Maximum = 100;
         StorageUsageBar.Value = usagePercent;
 
-        var label = isJapanese ? "保存容量" : "Storage";
-        StorageUsageTextBlock.Text = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.##} / {2} GB", label, usedGB, maxStorageGB);
+        StorageUsageTextBlock.Text = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.##} / {2} GB", Strings.StorageLabel, usedGB, maxStorageGB);
 
         System.Windows.Media.Color barColor = usagePercent >= 90
             ? System.Windows.Media.Color.FromRgb(239, 68, 68)
@@ -618,7 +618,7 @@ public partial class MainWindow : Window
         OptimizeButton.IsEnabled = false;
         try
         {
-            ShowStatusToast("最適化を実行中...");
+            ShowStatusToast(Strings.OptimizationRunningMessage);
             int deleted = await _deduplicationService.RunDeduplicationAsync();
             ShowStatusToast(string.Format(Strings.OptimizationDoneMessage, deleted));
             LoadCaptures(preserveIndex: false);

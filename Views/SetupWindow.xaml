@@ -9,8 +9,8 @@
         Width="560" Height="510"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
-        Background="#18181B"
-        Foreground="#F4F4F5"
+        Background="{DynamicResource DialogBackgroundBrush}"
+        Foreground="{DynamicResource DialogForegroundBrush}"
         FontFamily="Segoe UI, Yu Gothic UI, Meiryo"
         Icon="pack://application:,,,/Assets/app.ico">
     <Window.Resources>
@@ -43,9 +43,9 @@
 
         <!-- テキストボックスのスタイル -->
         <Style TargetType="TextBox">
-            <Setter Property="Background" Value="#27272A"/>
-            <Setter Property="Foreground" Value="#FAFAFA"/>
-            <Setter Property="BorderBrush" Value="#3F3F46"/>
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
@@ -65,7 +65,7 @@
 
         <!-- チェックボックスのスタイル -->
         <Style TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#E4E4E7"/>
+            <Setter Property="Foreground" Value="{DynamicResource DialogLabelBrush}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -73,8 +73,8 @@
 
         <!-- コンボボックスアイテムのスタイル -->
         <Style TargetType="ComboBoxItem">
-            <Setter Property="Background" Value="#27272A"/>
-            <Setter Property="Foreground" Value="#FAFAFA"/>
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}"/>
             <Setter Property="Padding" Value="12,8"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="13"/>
@@ -89,10 +89,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="itemBorder" Property="Background" Value="#3F3F46"/>
+                                <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource InputBorderBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="itemBorder" Property="Background" Value="#0284C7"/>
+                                <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource AccentStrongBrush}"/>
                                 <Setter Property="Foreground" Value="#FFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -103,9 +103,9 @@
 
         <!-- コンボボックスのスタイル -->
         <Style TargetType="ComboBox">
-            <Setter Property="Background" Value="#27272A"/>
-            <Setter Property="Foreground" Value="#FAFAFA"/>
-            <Setter Property="BorderBrush" Value="#3F3F46"/>
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
@@ -122,8 +122,8 @@
                                 <ToggleButton.Template>
                                     <ControlTemplate TargetType="ToggleButton">
                                         <Border x:Name="border"
-                                                Background="#27272A"
-                                                BorderBrush="#3F3F46"
+                                                Background="{DynamicResource InputBackgroundBrush}"
+                                                BorderBrush="{DynamicResource InputBorderBrush}"
                                                 BorderThickness="1"
                                                 CornerRadius="6"
                                                 Padding="10,8">
@@ -137,16 +137,16 @@
                                                       HorizontalAlignment="Right"
                                                       VerticalAlignment="Center"
                                                       Margin="8,0,2,0"
-                                                      Fill="#A1A1AA"
+                                                      Fill="{DynamicResource DialogMutedTextBrush}"
                                                       Data="M 0 0 L 4 4 L 8 0 Z"/>
                                             </Grid>
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="border" Property="BorderBrush" Value="#71717A"/>
+                                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource InputBorderHoverBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsChecked" Value="True">
-                                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -171,8 +171,8 @@
                                       MinWidth="{TemplateBinding ActualWidth}"
                                       MaxHeight="220">
                                     <Border x:Name="DropDownBorder"
-                                            Background="#27272A"
-                                            BorderBrush="#3F3F46"
+                                            Background="{DynamicResource InputBackgroundBrush}"
+                                            BorderBrush="{DynamicResource InputBorderBrush}"
                                             BorderThickness="1"
                                             CornerRadius="6"
                                             Margin="0,4,0,4">
@@ -215,10 +215,10 @@
             <TextBlock x:Name="TitleTextBlock"
                        FontSize="18"
                        FontWeight="SemiBold"
-                       Foreground="#38BDF8"/>
+                       Foreground="{DynamicResource AccentBrush}"/>
             <TextBlock x:Name="DescriptionTextBlock"
                        FontSize="12"
-                       Foreground="#A1A1AA"
+                       Foreground="{DynamicResource DialogMutedTextBrush}"
                        TextWrapping="Wrap"
                        Margin="0,8,0,0"
                        LineHeight="18"/>
@@ -229,7 +229,7 @@
             <TextBlock x:Name="FolderLabelTextBlock"
                        FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#E4E4E7"
+                       Foreground="{DynamicResource DialogLabelBrush}"
                        Margin="0,0,0,6"/>
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -242,8 +242,8 @@
                 <Button x:Name="BrowseButton"
                         Grid.Column="1"
                         Margin="8,0,0,0"
-                        Background="#3F3F46"
-                        Foreground="#FFFFFF"
+                        Background="{DynamicResource SecondaryButtonBackgroundBrush}"
+                        Foreground="{DynamicResource SecondaryButtonForegroundBrush}"
                         FontWeight="Medium"
                         Click="BrowseButton_Click"/>
             </Grid>
@@ -262,7 +262,7 @@
                 <TextBlock x:Name="CaptureIntervalLabelTextBlock"
                            FontSize="13"
                            FontWeight="Medium"
-                           Foreground="#E4E4E7"
+                           Foreground="{DynamicResource DialogLabelBrush}"
                            Margin="0,0,0,6"/>
                 <ComboBox x:Name="CaptureIntervalComboBox"/>
             </StackPanel>
@@ -272,7 +272,7 @@
                 <TextBlock x:Name="StorageLimitLabelTextBlock"
                            FontSize="13"
                            FontWeight="Medium"
-                           Foreground="#E4E4E7"
+                           Foreground="{DynamicResource DialogLabelBrush}"
                            Margin="0,0,0,6"/>
                 <ComboBox x:Name="StorageLimitComboBox"/>
             </StackPanel>
@@ -282,7 +282,7 @@
         <StackPanel Grid.Row="3" Margin="0,0,0,12">
             <TextBlock x:Name="StorageLimitNoteTextBlock"
                        FontSize="11"
-                       Foreground="#71717A"
+                       Foreground="{DynamicResource DialogSubtleTextBrush}"
                        Margin="0,0,0,12"
                        TextWrapping="Wrap"/>
 
@@ -317,11 +317,11 @@
                     Margin="0,16,0,0">
             <Button x:Name="CancelButton"
                     Margin="0,0,12,0"
-                    Background="#27272A"
-                    Foreground="#A1A1AA"
+                    Background="{DynamicResource CancelButtonBackgroundBrush}"
+                    Foreground="{DynamicResource CancelButtonForegroundBrush}"
                     Click="CancelButton_Click"/>
             <Button x:Name="SaveButton"
-                    Background="#0284C7"
+                    Background="{DynamicResource AccentStrongBrush}"
                     Foreground="#FFFFFF"
                     FontWeight="SemiBold"
                     Click="SaveButton_Click"/>

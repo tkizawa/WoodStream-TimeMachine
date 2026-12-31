@@ -7,8 +7,8 @@
         Title="WoodStream TimeMachine"
         Width="1100" Height="750"
         MinWidth="700" MinHeight="500"
-        Background="#0F172A"
-        Foreground="#F8FAFC"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource AppForegroundBrush}"
         FontFamily="Segoe UI, Yu Gothic UI, Meiryo"
         Icon="pack://application:,,,/Assets/app.ico"
         KeyDown="Window_KeyDown"
@@ -25,14 +25,14 @@
                     <ControlTemplate TargetType="Slider">
                         <Grid VerticalAlignment="Center">
                             <Border Height="8"
-                                    Background="#334155"
+                                    Background="{DynamicResource SliderTrackBrush}"
                                     CornerRadius="4"/>
                             <Track x:Name="PART_Track">
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
                                         <RepeatButton.Template>
                                             <ControlTemplate>
-                                                <Border Height="8" Background="#0284C7" CornerRadius="4,0,0,4"/>
+                                                <Border Height="8" Background="{DynamicResource AccentStrongBrush}" CornerRadius="4,0,0,4"/>
                                             </ControlTemplate>
                                         </RepeatButton.Template>
                                     </RepeatButton>
@@ -41,8 +41,8 @@
                                     <Thumb Width="20" Height="20" Cursor="Hand">
                                         <Thumb.Template>
                                             <ControlTemplate>
-                                                <Ellipse Fill="#38BDF8"
-                                                         Stroke="#0284C7"
+                                                <Ellipse Fill="{DynamicResource AccentBrush}"
+                                                         Stroke="{DynamicResource AccentStrongBrush}"
                                                          StrokeThickness="3"
                                                          Effect="{DynamicResource ShadowEffect}">
                                                     <Ellipse.Resources>
@@ -71,11 +71,11 @@
 
         <!-- ボタンのスタイル -->
         <Style x:Key="ControlButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppForegroundBrush}"/>
             <Setter Property="Padding" Value="12,8"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorderBrush}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -90,11 +90,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#334155"/>
-                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource SurfaceBorderBrush}"/>
+                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#0F172A"/>
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource SurfacePressedBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -115,8 +115,8 @@
 
         <!-- ヘッダーバー -->
         <Border Grid.Row="0"
-                Background="#0B132B"
-                BorderBrush="#1E293B"
+                Background="{DynamicResource ChromeBackgroundBrush}"
+                BorderBrush="{DynamicResource ChromeBorderBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="16,0">
             <Grid VerticalAlignment="Center">
@@ -128,12 +128,12 @@
 
                 <!-- アプリロゴ・タイトル -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="12" Height="12" Fill="#38BDF8" Margin="0,0,10,0"/>
+                    <Ellipse Width="12" Height="12" Fill="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
                     <TextBlock x:Name="HeaderTitleTextBlock"
                                Text="WoodStream TimeMachine"
                                FontSize="16"
                                FontWeight="Bold"
-                               Foreground="#F8FAFC"/>
+                               Foreground="{DynamicResource AppForegroundBrush}"/>
                 </StackPanel>
 
                 <!-- ビュアー表示中のキャプチャ一時停止インジケーター -->
@@ -142,18 +142,18 @@
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
                         Margin="18,0,0,0"
-                        Background="#26F59E0B"
-                        BorderBrush="#80F59E0B"
+                        Background="{DynamicResource PausedBadgeBackgroundBrush}"
+                        BorderBrush="{DynamicResource PausedBadgeBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="8,3">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="⏸" Margin="0,0,5,0" Foreground="#FBBF24" FontSize="11" VerticalAlignment="Center"/>
+                        <TextBlock Text="⏸" Margin="0,0,5,0" Foreground="{DynamicResource PausedBadgeIconBrush}" FontSize="11" VerticalAlignment="Center"/>
                         <TextBlock x:Name="CapturePausedText"
                                    Text="ビュアー表示中（キャプチャ停止中）"
                                    FontSize="11"
                                    FontWeight="Medium"
-                                   Foreground="#FDE68A"
+                                   Foreground="{DynamicResource PausedBadgeTextBrush}"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -162,8 +162,8 @@
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="210"
                             Margin="0,0,12,0"
-                            Background="#1E293B"
-                            BorderBrush="#334155"
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource SurfaceBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="6"
                             Padding="10,6">
@@ -175,7 +175,7 @@
                             <TextBlock x:Name="StorageUsageTextBlock"
                                        Text="保存容量 0 / 25 GB"
                                        FontSize="11"
-                                       Foreground="#E2E8F0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
                                        FontWeight="SemiBold"/>
                             <ProgressBar x:Name="StorageUsageBar"
                                          Grid.Row="1"
@@ -184,7 +184,7 @@
                                          Minimum="0"
                                          Maximum="100"
                                          Value="0"
-                                         Background="#0F172A"
+                                         Background="{DynamicResource ProgressTrackBrush}"
                                          Foreground="#22C55E"/>
                         </Grid>
                     </Border>
@@ -194,8 +194,8 @@
                             Width="240"
                             Height="32"
                             Margin="0,0,8,0"
-                            Background="#1E293B"
-                            BorderBrush="#334155"
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource SurfaceBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="6"
                             Padding="8,0">
@@ -205,21 +205,21 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="🔍" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="🔍" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <TextBox x:Name="SearchTextBox"
                                      Grid.Column="1"
                                      Background="Transparent"
-                                     Foreground="#F8FAFC"
+                                     Foreground="{DynamicResource AppForegroundBrush}"
                                      BorderThickness="0"
                                      VerticalAlignment="Center"
                                      FontSize="12"
-                                     CaretBrush="#38BDF8"
+                                     CaretBrush="{DynamicResource AccentBrush}"
                                      KeyDown="SearchTextBox_KeyDown"
                                      TextChanged="SearchTextBox_TextChanged"/>
                             <TextBlock x:Name="SearchPlaceholderTextBlock"
                                        Grid.Column="1"
                                        Text="画面内の文字を検索 (Enter)..."
-                                       Foreground="#64748B"
+                                       Foreground="{DynamicResource TextSubtleBrush}"
                                        FontSize="12"
                                        VerticalAlignment="Center"
                                        IsHitTestVisible="False"/>
@@ -228,7 +228,7 @@
                                     Content="✕"
                                     Width="18" Height="18"
                                     Background="Transparent"
-                                    Foreground="#94A3B8"
+                                    Foreground="{DynamicResource TextMutedBrush}"
                                     BorderThickness="0"
                                     FontSize="11"
                                     Cursor="Hand"
@@ -270,12 +270,12 @@
         </Border>
 
         <!-- メイン画像ビューアーエリア -->
-        <Grid Grid.Row="1" Background="#020617">
+        <Grid Grid.Row="1" Background="{DynamicResource CanvasBackgroundBrush}">
             <!-- キャプチャ画像表示コントロール -->
             <ScrollViewer x:Name="ImageScrollViewer"
                           HorizontalScrollBarVisibility="Auto"
                           VerticalScrollBarVisibility="Auto"
-                          Background="#020617"
+                          Background="{DynamicResource CanvasBackgroundBrush}"
                           CanContentScroll="False"
                           SizeChanged="ImageScrollViewer_SizeChanged">
                 <Image x:Name="CaptureImage"
@@ -289,8 +289,8 @@
             <Border HorizontalAlignment="Right"
                     VerticalAlignment="Top"
                     Margin="20"
-                    Background="#CC0F172A"
-                    BorderBrush="#334155"
+                    Background="{DynamicResource OverlayBackgroundBrush}"
+                    BorderBrush="{DynamicResource SurfaceBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="8"
                     Padding="10,8">
@@ -330,16 +330,17 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Bottom"
                     Margin="0,0,0,20"
-                    Background="#CC0F172A"
-                    BorderBrush="#334155"
+                    Background="{DynamicResource OverlayBackgroundBrush}"
+                    BorderBrush="{DynamicResource SurfaceBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="10"
                     Padding="12,8"
                     Visibility="Collapsed">
                 <StackPanel>
-                    <TextBlock Text="モニタ切替"
+                    <TextBlock x:Name="MonitorSwitchTextBlock"
+                               Text="モニタ切替"
                                FontSize="11"
-                               Foreground="#94A3B8"
+                               Foreground="{DynamicResource TextMutedBrush}"
                                Margin="0,0,0,8"/>
                     <ListBox x:Name="MonitorThumbList"
                              SelectionChanged="MonitorThumbList_SelectionChanged"
@@ -373,8 +374,8 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="ThumbBorder" Property="BorderBrush" Value="#38BDF8"/>
-                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="#0F172A"/>
+                                                    <Setter TargetName="ThumbBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource SurfacePressedBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -391,7 +392,7 @@
                                            Stretch="UniformToFill"
                                            Margin="0,0,0,4"/>
                                     <TextBlock Text="{Binding Name}"
-                                               Foreground="#F8FAFC"
+                                               Foreground="{DynamicResource AppForegroundBrush}"
                                                FontSize="10"
                                                HorizontalAlignment="Center"/>
                                 </StackPanel>
@@ -403,8 +404,8 @@
 
             <!-- 画像未存在時の案内プレースホルダー -->
             <Border x:Name="EmptyStateBorder"
-                    Background="#1E293B"
-                    BorderBrush="#334155"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource SurfaceBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="12"
                     Padding="32"
@@ -416,7 +417,7 @@
                     <TextBlock x:Name="EmptyStateTextBlock"
                                Text="キャプチャ画像がありません。"
                                FontSize="15"
-                               Foreground="#94A3B8"
+                               Foreground="{DynamicResource TextMutedBrush}"
                                HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
@@ -426,23 +427,23 @@
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     Margin="20"
-                    Background="#CC0F172A"
-                    BorderBrush="#334155"
+                    Background="{DynamicResource OverlayBackgroundBrush}"
+                    BorderBrush="{DynamicResource SurfaceBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="8"
                     Padding="14,10"
                     Visibility="Collapsed">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="🕒" Margin="0,0,8,0" Foreground="#38BDF8"/>
+                        <TextBlock Text="🕒" Margin="0,0,8,0" Foreground="{DynamicResource AccentBrush}"/>
                         <TextBlock x:Name="TimestampOverlayTextBlock"
                                    FontSize="17"
                                    FontWeight="Bold"
-                                   Foreground="#F8FAFC"/>
+                                   Foreground="{DynamicResource AppForegroundBrush}"/>
                     </StackPanel>
                     <TextBlock x:Name="IndexOverlayTextBlock"
                                FontSize="12"
-                               Foreground="#94A3B8"
+                               Foreground="{DynamicResource TextMutedBrush}"
                                Margin="24,3,0,0"/>
                 </StackPanel>
             </Border>
@@ -467,8 +468,8 @@
                     HorizontalAlignment="Right"
                     VerticalAlignment="Stretch"
                     Width="330"
-                    Background="#F00F172A"
-                    BorderBrush="#1E293B"
+                    Background="{DynamicResource DrawerBackgroundBrush}"
+                    BorderBrush="{DynamicResource ChromeBorderBrush}"
                     BorderThickness="1,0,0,0"
                     Visibility="Collapsed">
                 <Grid>
@@ -481,8 +482,8 @@
 
                     <!-- パネルヘッダー -->
                     <Border Grid.Row="0"
-                            Background="#1E293B"
-                            BorderBrush="#334155"
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource SurfaceBorderBrush}"
                             BorderThickness="0,0,0,1"
                             Padding="14,10">
                         <Grid>
@@ -495,11 +496,11 @@
                                            Text="検索結果"
                                            FontWeight="Bold"
                                            FontSize="13"
-                                           Foreground="#38BDF8"/>
+                                           Foreground="{DynamicResource AccentBrush}"/>
                                 <TextBlock x:Name="SearchResultCountTextBlock"
                                            Text="0 件見つかりました"
                                            FontSize="11"
-                                           Foreground="#94A3B8"
+                                           Foreground="{DynamicResource TextMutedBrush}"
                                            Margin="0,2,0,0"/>
                             </StackPanel>
                             <Button x:Name="CloseSearchPanelButton"
@@ -507,7 +508,7 @@
                                     Content="✕"
                                     Width="24" Height="24"
                                     Background="Transparent"
-                                    Foreground="#94A3B8"
+                                    Foreground="{DynamicResource TextMutedBrush}"
                                     BorderThickness="0"
                                     FontSize="12"
                                     Cursor="Hand"
@@ -532,8 +533,8 @@
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListBoxItem">
                                             <Border x:Name="itemBorder"
-                                                    Background="#151E2E"
-                                                    BorderBrush="#1E293B"
+                                                    Background="{DynamicResource SurfaceAltBrush}"
+                                                    BorderBrush="{DynamicResource ChromeBorderBrush}"
                                                     BorderThickness="1"
                                                     CornerRadius="6"
                                                     Padding="{TemplateBinding Padding}">
@@ -541,12 +542,12 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="itemBorder" Property="Background" Value="#1E293B"/>
-                                                    <Setter TargetName="itemBorder" Property="BorderBrush" Value="#38BDF8"/>
+                                                    <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                                                    <Setter TargetName="itemBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                                 </Trigger>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="itemBorder" Property="Background" Value="#0C4A6E"/>
-                                                    <Setter TargetName="itemBorder" Property="BorderBrush" Value="#0284C7"/>
+                                                    <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource AccentSelectedBackgroundBrush}"/>
+                                                    <Setter TargetName="itemBorder" Property="BorderBrush" Value="{DynamicResource AccentStrongBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -558,15 +559,15 @@
                             <DataTemplate>
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                        <TextBlock Text="🕒" FontSize="11" Foreground="#38BDF8" Margin="0,0,6,0"/>
+                                        <TextBlock Text="🕒" FontSize="11" Foreground="{DynamicResource AccentBrush}" Margin="0,0,6,0"/>
                                         <TextBlock Text="{Binding FormattedTimestamp}"
                                                    FontSize="12"
                                                    FontWeight="SemiBold"
-                                                   Foreground="#F8FAFC"/>
+                                                   Foreground="{DynamicResource AppForegroundBrush}"/>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Snippet}"
                                                FontSize="11"
-                                               Foreground="#94A3B8"
+                                               Foreground="{DynamicResource TextMutedBrush}"
                                                TextWrapping="Wrap"
                                                LineHeight="16"/>
                                 </StackPanel>
@@ -578,7 +579,7 @@
                     <TextBlock x:Name="NoResultsTextBlock"
                                Grid.Row="1"
                                Text="一致する画面が見つかりませんでした"
-                               Foreground="#64748B"
+                               Foreground="{DynamicResource TextSubtleBrush}"
                                FontSize="12"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
@@ -591,8 +592,8 @@
 
         <!-- タイムラインコントロールバー -->
         <Border Grid.Row="2"
-                Background="#0B132B"
-                BorderBrush="#1E293B"
+                Background="{DynamicResource ChromeBackgroundBrush}"
+                BorderBrush="{DynamicResource ChromeBorderBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="20,16">
             <Grid>
@@ -637,7 +638,7 @@
                                Grid.Column="0"
                                VerticalAlignment="Center"
                                FontSize="12"
-                               Foreground="#64748B"/>
+                               Foreground="{DynamicResource TextSubtleBrush}"/>
 
                     <!-- 再生・コマ送りボタン群（中央） -->
                     <StackPanel Grid.Column="1"
@@ -674,7 +675,7 @@
                                Grid.Column="2"
                                VerticalAlignment="Center"
                                FontSize="12"
-                               Foreground="#64748B"/>
+                               Foreground="{DynamicResource TextSubtleBrush}"/>
                 </Grid>
             </Grid>
         </Border>

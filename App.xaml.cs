@@ -19,6 +19,7 @@ public partial class App : System.Windows.Application
     private CancellationTokenSource? _activationCts;
 
     private SettingsManager? _settingsManager;
+    private ThemeService? _themeService;
     private CaptureService? _captureService;
     private DeduplicationService? _deduplicationService;
     private StorageCleanupService? _storageCleanupService;
@@ -70,6 +71,10 @@ public partial class App : System.Windows.Application
         // ARM64環境（Snapdragon X / Adreno GPU等）におけるDirectXハードウェア描画の
         // テクスチャ色チャンネル（赤・青）スワップ不具合を回避するため、ソフトウェアレンダリングを使用
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+
+        // Windows のライト / ダークテーマ設定を適用し、変更監視を開始
+        _themeService = new ThemeService();
+        _themeService.Start();
 
         // 2. 設定マネージャの初期化
         _settingsManager = new SettingsManager();
@@ -285,6 +290,7 @@ public partial class App : System.Windows.Application
 
         _ocrDatabaseService?.Dispose();
 
+        _themeService?.Dispose();
         _trayIconService?.Dispose();
 
         _mainWindow?.ForceClose();
@@ -307,6 +313,7 @@ public partial class App : System.Windows.Application
                 _singleInstanceMutex = null;
             }
 
+            _themeService?.Dispose();
             _trayIconService?.Dispose();
             _captureService?.Dispose();
             _deduplicationService?.Dispose();
