@@ -147,3 +147,17 @@ foreach ($arch in @("x64", "arm64")) {
 ```
 
 出力先は `Installer\WoodStreamTimeMachine-Setup-<バージョン>-x64.exe` および `Installer\WoodStreamTimeMachine-Setup-<バージョン>-arm64.exe` です。バージョンは発行したアプリのファイルバージョンから取得します。利用先での .NET ランタイムの別途インストールは不要です。Arm64 版は Arm64 Windows、x64 版は x64 アプリを実行できる Windows が対象です。
+
+### Microsoft Store 向け MSIX パッケージ（x64 / Arm64）
+
+.NET 10 SDK と Windows 10/11 SDK（`makeappx.exe`）が必要です。Microsoft Partner Center でアプリを予約して取得した識別子を指定し、`build-msix.ps1` を実行すると `MSIX\WoodStreamTimeMachine-<バージョン>-x64.msix` および `MSIX\WoodStreamTimeMachine-<バージョン>-arm64.msix` が生成されます。
+
+```powershell
+.\build-msix.ps1 `
+    -IdentityName "<Partner Center の Package/Identity/Name>" `
+    -Publisher "<Partner Center の Package/Identity/Publisher>" `
+    -PublisherDisplayName "<発行元表示名>"
+```
+
+- プライバシーポリシーは [PRIVACY.md](PRIVACY.md) を参照してください。
+- `MSIX/` フォルダは `.gitignore` で除外されています。

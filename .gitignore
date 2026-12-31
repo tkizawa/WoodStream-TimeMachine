@@ -10,6 +10,6 @@
 *.sln.docstates
 
 ## Packaging & Installer Rules
-Installer/
-MSIX/
-publish/
+/Installer/
+/MSIX/
+/publish/

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="uap rescap desktop">
+
+  <!-- Partner Center で予約したアプリの識別子に差し替えて使用してください -->
+  <Identity
+    Name="__PACKAGE_IDENTITY_NAME__"
+    Publisher="__PACKAGE_PUBLISHER__"
+    Version="__PACKAGE_VERSION__"
+    ProcessorArchitecture="__PROCESSOR_ARCH__" />
+
+  <Properties>
+    <DisplayName>WoodStream TimeMachine</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
+    <Logo>Assets\msix\StoreLogo.png</Logo>
+    <Description>Lightweight local screen capture timeline viewer with offline OCR search for Windows.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="ja-JP" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="WoodStreamTimeMachine"
+      Executable="WoodStreamTimeMachine.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="WoodStream TimeMachine"
+        Description="Local screen capture timeline viewer with offline OCR search."
+        BackgroundColor="#0F172A"
+        Square150x150Logo="Assets\msix\Square150x150Logo.png"
+        Square44x44Logo="Assets\msix\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\msix\Wide310x150Logo.png"
+          Square310x310Logo="Assets\msix\Square310x310Logo.png" />
+        <uap:SplashScreen Image="Assets\msix\SplashScreen.png" BackgroundColor="#0F172A" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

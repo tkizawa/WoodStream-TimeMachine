@@ -8,6 +8,12 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Product>WoodStream TimeMachine</Product>
+    <Title>WoodStream TimeMachine</Title>
+    <AssemblyTitle>WoodStream TimeMachine</AssemblyTitle>
+    <Company>Tomokazu Kizawa</Company>
+    <Authors>Tomokazu Kizawa</Authors>
+    <Copyright>Copyright (c) 2026 Tomokazu Kizawa</Copyright>
     <Version>1.0.1.0</Version>
     <AssemblyVersion>1.0.1.0</AssemblyVersion>
     <FileVersion>1.0.1.0</FileVersion>
